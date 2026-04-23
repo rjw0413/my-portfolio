@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | KIM MIRAE</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0b0c;
+            --bg-card: #141618;
+            --point-color: #808000; /* 요청하신 올리브색 포인트 */
+            --text-main: #f1f3ee;
+            --text-sub: #8a8d91;
+            --nav-height: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 1. 네비게이션 (index.html 일관성 유지) */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--nav-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+            background: rgba(10, 11, 12, 0.9);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(128, 128, 0, 0.2);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--point-color);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 50px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 400;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a.active {
+            color: var(--point-color);
+            font-weight: 700;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--point-color);
+        }
+
+        .nav-links a:hover {
+            color: var(--point-color);
+        }
+
+        /* 공통 섹션 스타일 */
+        section {
+            padding: 100px 10% 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 40px;
+            color: var(--point-color);
+            text-align: center;
+        }
+
+        /* 프로필 상단 레이아웃 */
+        .profile-intro {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 80px;
+            padding-top: 50px;
+        }
+
+        .profile-img-box {
+            flex-shrink: 0;
+            width: 300px;
+            height: 380px;
+            position: relative;
+        }
+
+        .profile-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 1px solid rgba(128, 128, 0, 0.3);
+            filter: grayscale(20%);
+        }
+
+        .profile-img-box::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--point-color);
+            border-radius: 15px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .profile-text-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .profile-text-content p {
+            color: var(--text-sub);
+            font-size: 1.1rem;
+            word-break: keep-all;
+        }
+
+        /* 2. 스킬 섹션 */
+        .skills-container {
+            background: var(--bg-card);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(128, 128, 0, 0.1);
+            margin-bottom: 100px;
+        }
+
+        .skill-item {
+            margin-bottom: 35px;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .skill-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: #25282b;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            width: 0%; /* 초기값 0 */
+            height: 100%;
+            background: linear-gradient(90deg, var(--point-color), #b8b800);
+            border-radius: 6px;
+            transition: width 1.5s cubic-bezier(0.1, 0.5, 0.2, 1);
+        }
+
+        .btn-skill-trigger {
+            display: block;
+            margin: 40px auto 0;
+            padding: 15px 40px;
+            background: transparent;
+            color: var(--point-color);
+            border: 2px solid var(--point-color);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: 0.4s;
+        }
+
+        .btn-skill-trigger:hover {
+            background: var(--point-color);
+            color: var(--bg-dark);
+            box-shadow: 0 10px 20px rgba(128, 128, 0, 0.2);
+        }
+
+        /* 3. 경력 로드맵 (타임라인) */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: rgba(128, 128, 0, 0.3);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            width: 100%;
+            margin-bottom: 60px;
+            position: relative;
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--point-color);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 15px var(--point-color);
+        }
+
+        .timeline-content {
+            width: 85%;
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid var(--point-color);
+            transition: 0.3s;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            border-left: none;
+            border-right: 5px solid var(--point-color);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .timeline-date {
+            color: var(--point-color);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .timeline-desc {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 900px) {
+            .profile-intro { flex-direction: column; text-align: center; }
+            .timeline::before { left: 30px; }
+            .timeline-dot { left: 30px; }
+            .timeline-item { padding-right: 0; padding-left: 70px; justify-content: flex-start; }
+            .timeline-item:nth-child(even) { padding-left: 70px; }
+            .timeline-content { width: 100%; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">MIRAE.</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="works.html">Works</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- 프로필 소개 섹션 -->
+        <section id="profile">
+            <h2 class="section-title">About Me</h2>
+            <div class="profile-intro">
+                <div class="profile-img-box">
+                    <!-- 업로드한 사진 파일 적용 -->
+                    <img src="kim-mirae.png" alt="김미래 프로필 사진">
+                </div>
+                <div class="profile-text-content">
+                    <h3>김미래 (KIM MIRAE)</h3>
+                    <p>"데이터로 읽고, AI로 실행하는 하이브리드 인재입니다."<br><br>
+                    변화하는 디지털 환경 속에서 AI 툴을 활용하여 마케팅 전략을 수립하고, 
+                    비즈니스 프로세스를 자동화하여 가치를 창출하는 데 열정을 가지고 있습니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 역량 섹션 -->
+        <section id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>AI 활용 능력 (Gemini/ChatGPT/Copilot)</span>
+                        <span class="skill-percent">0%</span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-target="95"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>Office 자동화 (엑셀/PPT)</span>
+                        <span class="skill-percent">0%</span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-target="90"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>데이터 분석 (Python/Tableau)</span>
+                        <span class="skill-percent">0%</span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-target="80"></div>
+                    </div>
+                </div>
+                <button class="btn-skill-trigger" onclick="fillSkills()">내 역량 확인하기</button>
+            </div>
+        </section>
+
+        <!-- 경력 로드맵 섹션 -->
+        <section id="roadmap">
+            <h2 class="section-title">Career Roadmap</h2>
+            <div class="timeline">
+                <!-- 2025 경력 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2025.03 ~ 2026.02</span>
+                        <h3 class="timeline-title">OO 기업 AI 도입 인턴</h3>
+                        <p class="timeline-desc">사내 워크플로우 자동화 기여 및 AI 툴 활용 업무 효율성 증대 프로젝트 수행</p>
+                    </div>
+                </div>
+                <!-- 2024 활동 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2024.08</span>
+                        <h3 class="timeline-title">제1회 AX(AI 전환) 공모전</h3>
+                        <p class="timeline-desc">전국 대학생 및 취준생 대상 AI 전환 아이디어 공모전 최우수상 수상</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function fillSkills() {
+            const fills = document.querySelectorAll('.skill-bar-fill');
+            const percents = document.querySelectorAll('.skill-percent');
+            
+            fills.forEach((fill, index) => {
+                const target = fill.getAttribute('data-target');
+                fill.style.width = target + '%';
+                
+                // 숫자 카운팅 애니메이션
+                let current = 0;
+                const timer = setInterval(() => {
+                    if (current >= target) {
+                        clearInterval(timer);
+                    } else {
+                        current++;
+                        percents[index].textContent = current + '%';
+                    }
+                }, 15);
+            });
+            
+            // 버튼 숨기기 또는 비활성화 (선택)
+            document.querySelector('.btn-skill-trigger').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
